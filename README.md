@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CRGP — Cloud Resource Governance Platform
 
-## Getting Started
+CRGP is a centralized cloud resource governance platform designed to help organizations manage, monitor, and track their cloud infrastructure and associated costs in one place.
 
-First, run the development server:
+The platform simplifies cloud resource management by providing visibility into cloud accounts, infrastructure resources, resource categories, and cost information, while enabling controlled access for authorized personnel within an organization.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Live Demo
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Explore the platform through the following link:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**[Access CRGP Live Demo](https://crgp-fe-puce.vercel.app/login)**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Use the following credentials to access the demo environment:
 
-## Learn More
+| Credential | Value |
+|---|---|
+| Email | admin@crgp.com |
+| Password | Admin@123 |
 
-To learn more about Next.js, take a look at the following resources:
+**Disclaimer:** All AWS accounts, cloud infrastructure resources, and cost information displayed in the demo environment are simulated data for demonstration purposes only. They do not represent actual cloud infrastructure, production environments, or confidential organizational information.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ✨ Key Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Centralized Cloud Management** — Manage and view cloud infrastructure resources through a single platform.
+- **Cloud Account Management** — Organize and manage AWS accounts associated with different projects.
+- **Resource Inventory & Categorization** — Identify, organize, and categorize cloud resources by resource type and associated project.
+- **Cloud Cost Tracking** — Track infrastructure costs to improve visibility into cloud spending and support cost management.
+- **Project Management** — Organize cloud resources and accounts across multiple projects.
+- **Role-Based Access Control (RBAC)** — Manage user roles and permissions to ensure that organizational personnel have appropriate access to cloud resource information.
 
-## Deploy on Vercel
+## 🎯 Project Objectives
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+CRGP aims to reduce the complexity of cloud infrastructure management by bringing resource inventory, account management, cost visibility, and access control together into a unified platform.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+It is designed to help organizations improve resource visibility, operational efficiency, cost transparency, and cloud governance.
+
+## 📖 Open Source & License
+
+This project is freely available for personal, educational, and commercial use under the MIT License.
+
+You are welcome to:
+
+- Download and use the source code.
+- Modify and customize the platform.
+- Integrate it into your own applications.
+- Use it for internal organizational or commercial purposes.
+- Distribute modified or original versions.
+
+No licensing fees, royalties, or additional payments are required.
+
+The software is provided "as is", without warranty of any kind. The original copyright and license notice must be retained in accordance with the MIT License.
+
+## 👩‍💻 Author
+
+**Pongnapa Pirukjunyakul**
+
+Developed as an independent full-stack project combining software development, cloud engineering, and cloud infrastructure governance.
