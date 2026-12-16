@@ -21,6 +21,7 @@ import {
   editProfileSchema,
 } from '@/lib/schema/edit-profile.schema';
 import { editProfileAction } from '@/lib/action/user.action';
+import { isDemoMode } from '@/lib/demo-mode';
 
 type EditProfileFormProps = {
   firstName: string;
@@ -199,7 +200,7 @@ export default function EditProfileForm({
               {isPending ? 'Saving...' : 'Save'}
             </Button>
           </>
-        ) : (
+        ) : isDemoMode ? null : (
           <Button
             type="button"
             onClick={() => setIsEditing(true)}

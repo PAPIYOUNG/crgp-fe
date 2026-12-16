@@ -8,6 +8,7 @@ import CreateAwsAccountForm from '@/components/feature/aws-account/CreateAwsAcco
 import { AwsAccountApi } from '@/lib/api/aws-account.api';
 import AwsAccountCard from '@/components/feature/aws-account/AwsAccountCard';
 import VerifyAwsAccount from '@/components/feature/aws-account/VerifyAwsAccount';
+import { isDemoMode } from '@/lib/demo-mode';
 
 export const metadata: Metadata = {
   title: 'AWS Accounts',
@@ -84,8 +85,12 @@ export default async function AwsAccountList() {
           </p>
         </div>
         <div className="flex items-center gap-4">
-          <CreateAwsAccountForm />
-          <VerifyAwsAccount accounts={response.items} />
+          {!isDemoMode && (
+            <CreateAwsAccountForm />
+          )}
+          {!isDemoMode && (
+            <VerifyAwsAccount accounts={response.items} />
+          )}
         </div>
       </div>
 
@@ -98,7 +103,9 @@ export default async function AwsAccountList() {
           />
         ))}
 
-        <CreateAwsAccountForm variant="tile" />
+        {!isDemoMode && (
+          <CreateAwsAccountForm variant="tile" />
+        )}
       </div>
     </div>
   );
