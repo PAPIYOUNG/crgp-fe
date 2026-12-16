@@ -28,6 +28,7 @@ import {
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import type { CloudResourceResponse } from '@/lib/api/api-type';
+import { isDemoMode } from '@/lib/demo-mode';
 import { UpdateResourceManual } from '@/lib/action/cloud-resource.action';
 import { ENVIRONMENT_FROM_BACKEND } from '@/lib/action/cloud-resource.constants';
 import {
@@ -226,10 +227,12 @@ export function CloudResourceDetailDialog({
                   </Button>
                 }
               />
-              <Button type="button" onClick={startEdit}>
-                <Pencil />
-                Edit
-              </Button>
+              {!isDemoMode && (
+                <Button type="button" onClick={startEdit}>
+                  <Pencil />
+                  Edit
+                </Button>
+              )}
             </DialogFooter>
           </>
         ) : (

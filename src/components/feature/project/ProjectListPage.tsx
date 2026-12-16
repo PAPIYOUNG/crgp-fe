@@ -31,6 +31,7 @@ import { cn } from '@/lib/utils';
 import { ProjectFilters } from '@/components/feature/project/ProjectFilters';
 import { ProjectSearchParams } from '@/app/(main)/project/page';
 import { ProjectPagination } from '@/components/feature/project/ProjectPagination';
+import { isDemoMode } from '@/lib/demo-mode';
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -255,7 +256,9 @@ export default async function ProjectListPage({
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold text-foreground">Projects</h1>
 
-        <CreateProjectForm />
+        {!isDemoMode && (
+          <CreateProjectForm />
+        )}
       </div>
 
       {/* Summary cards */}

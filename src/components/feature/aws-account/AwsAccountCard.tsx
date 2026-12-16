@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import EditAwsAccountForm from '@/components/feature/aws-account/EditAwsAccountForm';
 import { AwsAccountResponse } from '@/lib/api/api-type';
 import AwsSyncForm from '@/components/feature/aws-account/AwsSyncForm';
+import { isDemoMode } from '@/lib/demo-mode';
 
 export type AwsAccountHealth = 'HEALTHY' | 'WARNING' | 'CRITICAL';
 
@@ -85,7 +86,9 @@ export default function AwsAccountCard({
             {health.label}
           </Badge>
 
-          <AwsSyncForm awsAccountId={account.id} />
+          {!isDemoMode && (
+            <AwsSyncForm awsAccountId={account.id} />
+          )}
         </div>
       </div>
 
@@ -157,7 +160,9 @@ export default function AwsAccountCard({
           <Eye className="size-3.5" />
           View Resources
         </a>
-        <EditAwsAccountForm account={rawAccount} />
+        {!isDemoMode && (
+          <EditAwsAccountForm account={rawAccount} />
+        )}
       </div>
     </Card>
   );

@@ -17,6 +17,7 @@ import { cloudResourceApi } from '@/lib/api/cloud-resource.api';
 import { projectApi } from '@/lib/api/project.api';
 import type { AwsAccountResponse, ProjectResponseItem, ProjectStatus } from '@/lib/api/api-type';
 import { getServiceDisplay, serviceStats } from '@/lib/utils/cloud-resource-display';
+import { isDemoMode } from '@/lib/demo-mode';
 
 const RECENT_RESOURCE_LIMIT = 6;
 const PROJECT_SAMPLE_LIMIT = 50;
@@ -131,6 +132,18 @@ function EmptyState({ message }: { message: string }) {
   return (
     <p className="py-6 text-center text-sm text-muted-foreground">{message}</p>
   );
+}
+
+// The resource detail page is not built yet, so demo visitors go to the Cloud
+// Resources list filtered to that resource, where its name opens the details
+function recentResourceHref(resource: {
+  id: string;
+  resourceName: string | null;
+  resourceIdentifier: string;
+}) {
+  if (!isDemoMode) return `/cloud-resources/${resource.id}`;
+  const search = resource.resourceName ?? resource.resourceIdentifier;
+  return `/cloud-resources?search=${encodeURIComponent(search)}`;
 }
 
 export default async function DashboardPage() {
@@ -345,7 +358,7 @@ export default async function DashboardPage() {
                 return (
                   <Link
                     key={resource.id}
-                    href={`/cloud-resources/${resource.id}`}
+                    href={recentResourceHref(resource)}
                     className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0 hover:opacity-80"
                   >
                     <div className="min-w-0">

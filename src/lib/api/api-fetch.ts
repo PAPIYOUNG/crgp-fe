@@ -18,7 +18,6 @@ export async function apiFetch<T>(
   console.log('API_URL:', API_URL);
   console.log('Fetching:', `${API_URL}${path}`);
   // console.log('Method:', init.method);
-  // console.log('Body:', body);
 
   const newHeaders = new Headers(headers); //Headers object
   if (token) {
@@ -28,7 +27,6 @@ export async function apiFetch<T>(
   if (body !== undefined && !(body instanceof FormData)) {
     newHeaders.set('content-type', 'application/json');
   }
-  console.log('body', body);
 
   let newBody = undefined;
   if (!(body instanceof FormData)) {

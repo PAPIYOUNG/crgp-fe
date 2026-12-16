@@ -14,6 +14,7 @@ import {
   Users,
 } from 'lucide-react';
 import { logoutAction } from '@/lib/action/auth.action';
+import { isDemoMode } from '@/lib/demo-mode';
 
 type NavItem = {
   label: string;
@@ -58,6 +59,18 @@ const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
+// Pages that are still placeholders: not offered to demo visitors
+const UNFINISHED_HREFS = ['/activity-logs', '/users'];
+
+const visibleNavGroups = isDemoMode
+  ? NAV_GROUPS.map((group) => ({
+      ...group,
+      items: group.items.filter(
+        (item) => !UNFINISHED_HREFS.includes(item.href),
+      ),
+    })).filter((group) => group.items.length > 0)
+  : NAV_GROUPS;
+
 export default function SidebarMenu() {
   const pathname = usePathname();
 
@@ -75,7 +88,7 @@ export default function SidebarMenu() {
       </div>
 
       <nav className="mt-10 flex flex-1 flex-col gap-7 overflow-y-auto">
-        {NAV_GROUPS.map((group) => (
+        {visibleNavGroups.map((group) => (
           <div key={group.label}>
             <p className="px-3 text-xs font-semibold tracking-wider text-white/40 uppercase">
               {group.label}
