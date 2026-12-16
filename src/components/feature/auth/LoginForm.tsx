@@ -19,6 +19,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { LoginInput, LoginSchema } from '@/lib/schema/login.schema';
 import { Label } from '@/components/ui/label';
 import { loginAction } from '@/lib/action/auth.action';
+import { isDemoMode } from '@/lib/demo-mode';
 
 export default function LoginForm() {
   const {
@@ -194,15 +195,21 @@ export default function LoginForm() {
         </FieldGroup>
       </form>
 
-      <p className="mt-10 text-center text-lg text-slate-500">
-        Don&apos;t have an account?{' '}
-        <Link
-          href="/register"
-          className="font-bold text-[#493985] hover:underline"
-        >
-          Create an account
-        </Link>
-      </p>
+      {isDemoMode ? (
+        <p className="mt-10 text-center text-lg text-slate-500">
+          Read-only public demo with fictional data.
+        </p>
+      ) : (
+        <p className="mt-10 text-center text-lg text-slate-500">
+          Don&apos;t have an account?{' '}
+          <Link
+            href="/register"
+            className="font-bold text-[#493985] hover:underline"
+          >
+            Create an account
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

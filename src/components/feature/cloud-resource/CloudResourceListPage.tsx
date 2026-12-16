@@ -34,6 +34,7 @@ import {
 } from '@/lib/utils/cloud-resource-display';
 import { CloudResourceSearchParams } from '@/app/(main)/cloud-resources/page';
 import { CloudResourceFilters } from '@/components/feature/cloud-resource/CloudResourceFilter';
+import { isDemoMode } from '@/lib/demo-mode';
 
 const PAGE_SIZE = 8;
 
@@ -199,7 +200,9 @@ export default async function CloudResourceListPage({
           </p>
         </div>
 
-        <CloudResourceForm awsAccounts={awsAccounts} />
+        {!isDemoMode && (
+          <CloudResourceForm awsAccounts={awsAccounts} />
+        )}
       </div>
 
       {/* Summary cards */}

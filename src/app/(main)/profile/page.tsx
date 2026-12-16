@@ -9,6 +9,7 @@ import AvatarUpload from '@/components/feature/profile/AvatarUpload';
 import EditProfileForm from '@/components/feature/profile/EditProfileForm';
 import EditPasswordForm from '@/components/feature/profile/EditPasswordForm';
 import { departments } from '@/lib/constants/department';
+import { isDemoMode } from '@/lib/demo-mode';
 
 export const metadata: Metadata = {
   title: 'Profile',
@@ -78,10 +79,12 @@ export default async function ProfilePage() {
                   </AvatarFallback>
                 </Avatar>
 
-                <AvatarUpload
-                  avatarUrl={user.avatarUrl}
-                  fallback={`${user.firstName.charAt(0)}${user.lastName.charAt(0)}`}
-                />
+                {!isDemoMode && (
+                  <AvatarUpload
+                    avatarUrl={user.avatarUrl}
+                    fallback={`${user.firstName.charAt(0)}${user.lastName.charAt(0)}`}
+                  />
+                )}
               </div>
 
               <div>
@@ -92,7 +95,9 @@ export default async function ProfilePage() {
                 </p>
 
                 <p className="mt-2 text-xs text-muted-foreground">
-                  JPG, PNG or WebP. Maximum size 1 MB.
+                  {isDemoMode
+                    ? 'Profile changes are disabled in the public demo.'
+                    : 'JPG, PNG or WebP. Maximum size 1 MB.'}
                 </p>
               </div>
             </div>
@@ -108,9 +113,11 @@ export default async function ProfilePage() {
             />
           </section>
 
-          <section className="rounded-xl border border-border bg-card p-6">
-            <EditPasswordForm />
-          </section>
+          {!isDemoMode && (
+            <section className="rounded-xl border border-border bg-card p-6">
+              <EditPasswordForm />
+            </section>
+          )}
         </div>
       </div>
     </div>

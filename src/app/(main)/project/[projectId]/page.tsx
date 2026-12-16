@@ -37,6 +37,7 @@ import { userApi } from '@/lib/api/user.api';
 import RemoveMemberFromProjectForm from '@/components/feature/member/RemoveMemberFromProjectForm';
 import RemoveAwsaccountFromProjectForm from '@/components/feature/project/RemoveAwsaccountFromProjectForm';
 import EditMemberRoleToProjectForm from '@/components/feature/member/EditMemberRoleToProjectForm';
+import { isDemoMode } from '@/lib/demo-mode';
 
 export const metadata: Metadata = {
   title: 'Project',
@@ -260,15 +261,21 @@ export default async function ProjectDetailPage({
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <EditProjectForm project={project} />
-          <AddAwsAccountToProjectForm
-            projectId={project.id}
-            availableAwsAccounts={availableAwsAccounts}
-          />
-          <AddCloudResourceForm
-            projectId={project.id}
-            awsAccounts={awsAccounts}
-          />
+          {!isDemoMode && (
+            <EditProjectForm project={project} />
+          )}
+          {!isDemoMode && (
+            <AddAwsAccountToProjectForm
+              projectId={project.id}
+              availableAwsAccounts={availableAwsAccounts}
+            />
+          )}
+          {!isDemoMode && (
+            <AddCloudResourceForm
+              projectId={project.id}
+              awsAccounts={awsAccounts}
+            />
+          )}
         </div>
       </div>
 
@@ -365,10 +372,12 @@ export default async function ProjectDetailPage({
                   <h2 className="text-base font-semibold text-foreground">
                     AWS Accounts
                   </h2>
-                  <AddAwsAccountToProjectForm
-                    projectId={project.id}
-                    availableAwsAccounts={availableAwsAccounts}
-                  />
+                  {!isDemoMode && (
+                    <AddAwsAccountToProjectForm
+                      projectId={project.id}
+                      availableAwsAccounts={availableAwsAccounts}
+                    />
+                  )}
                 </div>
 
                 {projectAwsAccounts.length === 0 ? (
@@ -398,11 +407,13 @@ export default async function ProjectDetailPage({
                             {account.defaultRegion}
                           </Badge>
                         </div>
-                        <RemoveAwsaccountFromProjectForm
-                          projectId={project.id}
-                          awsAccountId={account.id}
-                          accountName={account.accountName}
-                        />
+                        {!isDemoMode && (
+                          <RemoveAwsaccountFromProjectForm
+                            projectId={project.id}
+                            awsAccountId={account.id}
+                            accountName={account.accountName}
+                          />
+                        )}
                       </div>
                     ))}
                   </div>
@@ -469,11 +480,13 @@ export default async function ProjectDetailPage({
                   <h2 className="text-base font-semibold text-foreground">
                     Members
                   </h2>
-                  <AddMemberToProjectForm
-                    projectId={project.id}
-                    users={users}
-                    existingMemberUserIds={existingMemberUserIds}
-                  />
+                  {!isDemoMode && (
+                    <AddMemberToProjectForm
+                      projectId={project.id}
+                      users={users}
+                      existingMemberUserIds={existingMemberUserIds}
+                    />
+                  )}
                 </div>
 
                 {members.length === 0 ? (
@@ -511,7 +524,7 @@ export default async function ProjectDetailPage({
                             <Badge className={role.className}>
                               {role.label}
                             </Badge>
-                            {member.memberRole !== 'BUSINESS_OWNER' && (
+                            {!isDemoMode && member.memberRole !== 'BUSINESS_OWNER' && (
                               <EditMemberRoleToProjectForm
                                 projectId={project.id}
                                 userId={member.user.id}
@@ -519,11 +532,13 @@ export default async function ProjectDetailPage({
                                 currentRole={member.memberRole}
                               />
                             )}
-                            <RemoveMemberFromProjectForm
-                              projectId={project.id}
-                              userId={member.user.id}
-                              memberName={`${member.user.firstName} ${member.user.lastName}`}
-                            />
+                            {!isDemoMode && (
+                              <RemoveMemberFromProjectForm
+                                projectId={project.id}
+                                userId={member.user.id}
+                                memberName={`${member.user.firstName} ${member.user.lastName}`}
+                              />
+                            )}
                           </div>
                         </div>
                       );
@@ -541,10 +556,12 @@ export default async function ProjectDetailPage({
               <h2 className="text-base font-semibold text-foreground">
                 Cloud Resources
               </h2>
-              <AddCloudResourceForm
-                projectId={project.id}
-                awsAccounts={awsAccounts}
-              />
+              {!isDemoMode && (
+                <AddCloudResourceForm
+                  projectId={project.id}
+                  awsAccounts={awsAccounts}
+                />
+              )}
             </div>
             {resources.length === 0 ? (
               <p className="p-6 text-sm text-muted-foreground">
@@ -590,13 +607,15 @@ export default async function ProjectDetailPage({
                       </TableCell>
                       <TableCell>{resource.environment ?? '-'}</TableCell>
                       <TableCell>
-                        <RemoveResourceFromProjectForm
-                          projectId={projectId}
-                          resourceId={resource.id}
-                          resourceName={
-                            resource.resourceName ?? resource.resourceIdentifier
-                          }
-                        />
+                        {!isDemoMode && (
+                          <RemoveResourceFromProjectForm
+                            projectId={projectId}
+                            resourceId={resource.id}
+                            resourceName={
+                              resource.resourceName ?? resource.resourceIdentifier
+                            }
+                          />
+                        )}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -612,11 +631,13 @@ export default async function ProjectDetailPage({
               <h2 className="text-base font-semibold text-foreground">
                 Members
               </h2>
-              <AddMemberToProjectForm
-                projectId={project.id}
-                users={users}
-                existingMemberUserIds={existingMemberUserIds}
-              />
+              {!isDemoMode && (
+                <AddMemberToProjectForm
+                  projectId={project.id}
+                  users={users}
+                  existingMemberUserIds={existingMemberUserIds}
+                />
+              )}
             </div>
             {members.length === 0 ? (
               <p className="text-sm text-muted-foreground">No members yet.</p>
@@ -648,17 +669,21 @@ export default async function ProjectDetailPage({
                         <Badge className={role.className}>{role.label}</Badge>
                       </div>
                       <div>
-                        <EditMemberRoleToProjectForm
-                          projectId={project.id}
-                          userId={member.user.id}
-                          memberName={`${member.user.firstName} ${member.user.lastName}`}
-                          currentRole={member.memberRole}
-                        />
-                        <RemoveMemberFromProjectForm
-                          projectId={project.id}
-                          userId={member.user.id}
-                          memberName={`${member.user.firstName} ${member.user.lastName}`}
-                        />
+                        {!isDemoMode && (
+                          <EditMemberRoleToProjectForm
+                            projectId={project.id}
+                            userId={member.user.id}
+                            memberName={`${member.user.firstName} ${member.user.lastName}`}
+                            currentRole={member.memberRole}
+                          />
+                        )}
+                        {!isDemoMode && (
+                          <RemoveMemberFromProjectForm
+                            projectId={project.id}
+                            userId={member.user.id}
+                            memberName={`${member.user.firstName} ${member.user.lastName}`}
+                          />
+                        )}
                       </div>
                     </div>
                   );
